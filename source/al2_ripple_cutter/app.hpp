@@ -60,12 +60,11 @@ namespace apn::ripple_cutter
 					{ L"リップルカット\\TL全体を選択オブジェクト毎にカット", [](EDIT_SECTION* edit) { app_impl.cut_timeline_with_object(edit); }, },
 					{ L"リップルカット\\フレーム範囲選択を無視して切り取り", [](EDIT_SECTION* edit) { ::PostMessage(main_window, WM_COMMAND, idc_cut_without_select_range, 0); }, },
 				};
-				for (const auto menu_item : menu_items)
+				for (const auto& menu_item : menu_items)
 				{
 					host->register_layer_menu(menu_item.name, menu_item.func);
 					host->register_object_menu(menu_item.name, menu_item.func);
 					host->register_edit_menu(menu_item.name, menu_item.func);
-
 				}
 			}
 
